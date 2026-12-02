@@ -23,7 +23,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['guest:sanctum'])->group(function () {
-    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->withoutMiddleware(['guest:sanctum']);
     Route::post('/register', [RegisteredUserController::class, 'store']);
 
     Route::post('/forgot-password', [PasswordResetLinkController::class, 'store']);
